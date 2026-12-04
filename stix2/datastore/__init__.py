@@ -142,6 +142,26 @@ class DataStoreMixin(object):
             msg = "%s has no data source to query"
             raise AttributeError(msg % self.__class__.__name__)
 
+    def review_view(self, **kwargs):
+        """Build the opinion/note review aggregation view over this store.
+
+        The store's query interface collects the corpus (including every
+        preserved object version); opinions and notes are correlated with
+        the intelligence objects they cite.  The store and its objects are
+        only read.  See :func:`stix2.review.build_review_view` for the full
+        contract and result structure.
+
+        Args:
+            **kwargs: Forwarded to :func:`stix2.review.build_review_view`
+                (e.g. ``materials`` or ``material_types``).
+
+        Returns:
+            stix2.review.ReviewView: the aggregated review view.
+        """
+        from stix2.review import build_review_view
+
+        return build_review_view(objects=self, **kwargs)
+
     def relationships(self, *args, **kwargs):
         """Retrieve Relationships involving the given STIX object.
 
@@ -323,6 +343,25 @@ class DataSource(metaclass=ABCMeta):
             return self.get(creator_id)
         else:
             return None
+
+    def review_view(self, **kwargs):
+        """Build the opinion/note review aggregation view over this source.
+
+        Correlates ``opinion`` and ``note`` objects with the intelligence
+        objects they reference, preserving every version and reporting
+        unresolved references separately.  The source is only read.  See
+        :func:`stix2.review.build_review_view` for the full contract.
+
+        Args:
+            **kwargs: Forwarded to :func:`stix2.review.build_review_view`
+                (e.g. ``materials`` or ``material_types``).
+
+        Returns:
+            stix2.review.ReviewView: the aggregated review view.
+        """
+        from stix2.review import build_review_view
+
+        return build_review_view(source=self, **kwargs)
 
     def relationships(self, obj, relationship_type=None, source_only=False, target_only=False):
         """Retrieve Relationships involving the given STIX object.

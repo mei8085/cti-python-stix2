@@ -13,6 +13,7 @@
    pattern_visitor
    patterns
    properties
+   review
    serialization
    utils
    v20
@@ -56,6 +57,15 @@ from .patterns import (
     WithinQualifier,
 )
 from .registry import _collect_stix2_mappings
+from .review import (
+    DEFAULT_MATERIAL_TYPES, OPINION_LEVELS, NoteEntry, NoteEvidence,
+    NoteRecord, ObjectVersion, OpinionEntry, OpinionEvidence, OpinionRecord,
+    ReviewAggregator, ReviewedObject, ReviewMaterial, ReviewSummary,
+    ReviewTarget, ReviewView, UnresolvedReference, aggregate_reviews,
+    build_review_summary, build_review_view, create_review_summary,
+    create_review_view, render_review_view, summarize_review,
+    summarize_reviews,
+)
 from .v21 import *  # This import will always be the latest STIX 2.X version
 from .version import DEFAULT_VERSION, __version__
 from .versioning import new_version, revoke
