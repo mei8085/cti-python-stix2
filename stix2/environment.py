@@ -3,7 +3,10 @@ import copy
 
 from .datastore import CompositeDataSource, DataStoreMixin
 from .equivalence.graph import graph_equivalence, graph_similarity
-from .equivalence.object import object_equivalence, object_similarity
+from .equivalence.object import (
+    explain_object_equivalence, explain_object_similarity, object_equivalence,
+    object_similarity,
+)
 from .parsing import parse as _parse
 
 
@@ -189,7 +192,7 @@ class Environment(DataStoreMixin):
 
     @staticmethod
     def object_similarity(
-        obj1, obj2, prop_scores={}, ds1=None, ds2=None,
+        obj1, obj2, prop_scores=None, ds1=None, ds2=None,
         ignore_spec_version=False, versioning_checks=False,
         max_depth=1, **weight_dict
     ):
@@ -200,6 +203,7 @@ class Environment(DataStoreMixin):
             obj2: A stix2 object instance
             prop_scores: A dictionary that can hold individual property scores,
                 weights, contributing score, matching score and sum of weights.
+                When omitted a fresh dictionary is created per call.
             ds1 (optional): A DataStore object instance from which to pull related objects
             ds2 (optional): A DataStore object instance from which to pull related objects
             ignore_spec_version: A boolean indicating whether to test object types
@@ -240,8 +244,54 @@ class Environment(DataStoreMixin):
         )
 
     @staticmethod
+    def explain_object_similarity(
+        obj1, obj2, prop_scores=None, threshold=70, ds1=None, ds2=None,
+        ignore_spec_version=False, versioning_checks=False,
+        max_depth=1, include_values=True, **weight_dict
+    ):
+        """Explain :meth:`object_similarity` / :meth:`object_equivalence`.
+
+        Runs the same scoring entry point with a passive trace and returns a
+        ``SimilarityExplanation`` whose participating property rows, weight
+        contributions and reference provenance reconstruct the score and the
+        ``score >= threshold`` merge verdict. See
+        :func:`stix2.equivalence.object.explain_object_similarity` for the
+        full structure. The numeric ``explanation.score`` is identical to what
+        :meth:`object_similarity` returns for the same arguments, and each call
+        is independent of previous comparisons.
+        """
+        return explain_object_similarity(
+            obj1, obj2, prop_scores=prop_scores, threshold=threshold, ds1=ds1,
+            ds2=ds2, ignore_spec_version=ignore_spec_version,
+            versioning_checks=versioning_checks, max_depth=max_depth,
+            include_values=include_values, **weight_dict
+        )
+
+    @staticmethod
+    def explain_object_equivalence(
+        obj1, obj2, prop_scores=None, threshold=70, ds1=None, ds2=None,
+        ignore_spec_version=False, versioning_checks=False,
+        max_depth=1, include_values=True, **weight_dict
+    ):
+        """Explain the boolean :meth:`object_equivalence` threshold decision.
+
+        The returned explanation's ``equivalent`` attribute matches the bool
+        returned by :meth:`object_equivalence` for the same arguments.
+        """
+        return explain_object_equivalence(
+            obj1, obj2, prop_scores=prop_scores, threshold=threshold, ds1=ds1,
+            ds2=ds2, ignore_spec_version=ignore_spec_version,
+            versioning_checks=versioning_checks, max_depth=max_depth,
+            include_values=include_values, **weight_dict
+        )
+
+    # Short aliases matching the scoring entry name.
+    object_similarity_explanation = explain_object_similarity
+    explain_similarity = explain_object_similarity
+
+    @staticmethod
     def object_equivalence(
-        obj1, obj2, prop_scores={}, threshold=70, ds1=None, ds2=None,
+        obj1, obj2, prop_scores=None, threshold=70, ds1=None, ds2=None,
         ignore_spec_version=False, versioning_checks=False,
         max_depth=1, **weight_dict
     ):
@@ -299,7 +349,7 @@ class Environment(DataStoreMixin):
 
     @staticmethod
     def graph_similarity(
-        ds1, ds2, prop_scores={}, ignore_spec_version=False,
+        ds1, ds2, prop_scores=None, ignore_spec_version=False,
         versioning_checks=False, max_depth=1, **weight_dict
     ):
         """This method returns a similarity score for two given graphs.
@@ -352,7 +402,7 @@ class Environment(DataStoreMixin):
 
     @staticmethod
     def graph_equivalence(
-        ds1, ds2, prop_scores={}, threshold=70,
+        ds1, ds2, prop_scores=None, threshold=70,
         ignore_spec_version=False, versioning_checks=False,
         max_depth=1, **weight_dict
     ):

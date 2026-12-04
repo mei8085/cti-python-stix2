@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def graph_equivalence(
-    ds1, ds2, prop_scores={}, threshold=70,
+    ds1, ds2, prop_scores=None, threshold=70,
     ignore_spec_version=False, versioning_checks=False,
     max_depth=1, **weight_dict
 ):
@@ -68,7 +68,7 @@ def graph_equivalence(
 
 
 def graph_similarity(
-    ds1, ds2, prop_scores={}, ignore_spec_version=False,
+    ds1, ds2, prop_scores=None, ignore_spec_version=False,
     versioning_checks=False, max_depth=1, **weight_dict
 ):
     """This method returns a similarity score for two given graphs.
@@ -114,6 +114,9 @@ def graph_similarity(
         see `the Committee Note <link here>`__.
 
     """
+    if prop_scores is None:
+        prop_scores = {}
+
     results = {}
     similarity_score = 0
     weights = WEIGHTS.copy()

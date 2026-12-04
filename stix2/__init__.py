@@ -35,6 +35,12 @@ from .datastore.taxii import (
     TAXIICollectionSink, TAXIICollectionSource, TAXIICollectionStore,
 )
 from .environment import Environment, ObjectFactory
+# Similarity explanation API (see stix2.equivalence.object_explanation).
+from .equivalence import object_explanation  # noqa: F401
+from .equivalence.object import (  # noqa: F401
+    SimilarityExplanation, explain_object_equivalence,
+    explain_object_similarity, render_similarity_explanation,
+)
 from .markings import (
     add_markings, clear_markings, get_markings, is_marked, remove_markings,
     set_markings,
