@@ -9,6 +9,7 @@
    equivalence
    exceptions
    markings
+   multilingual
    parsing
    pattern_visitor
    patterns
@@ -38,6 +39,9 @@ from .environment import Environment, ObjectFactory
 from .markings import (
     add_markings, clear_markings, get_markings, is_marked, remove_markings,
     set_markings,
+)
+from .multilingual import (
+    LanguageView, UnmatchedTranslation, get_language_view, get_language_views,
 )
 from .parsing import parse, parse_observable
 from .patterns import (

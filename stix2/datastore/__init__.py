@@ -200,6 +200,44 @@ class DataStoreMixin(object):
             msg = "%s has no data source to query"
             raise AttributeError(msg % self.__class__.__name__)
 
+    def get_language_view(self, stix_id, language):
+        """Build a multilingual reading view of a STIX object.
+
+        Anchors each applicable language-content object to the exact
+        version of the referenced object it declares (via ``object_ref``
+        and ``object_modified``) and overlays only the content the
+        translation actually provides.  Translations which cannot be
+        associated with the correct version are reported as association
+        failures on the view, never applied to newer material.  Stored
+        objects are not modified.
+
+        Args:
+            stix_id (str): the id of the STIX object to read.
+            language (str): the language code to read it in, e.g. "de".
+
+        Returns:
+            stix2.multilingual.LanguageView: the reading view, or None if
+                no version of the requested object exists.
+
+        """
+        from stix2.multilingual import get_language_view
+        return get_language_view(self, stix_id, language)
+
+    def get_language_views(self, stix_id):
+        """Build multilingual reading views for every language in which a
+        translation of the object is offered.
+
+        Args:
+            stix_id (str): the id of the STIX object to read.
+
+        Returns:
+            dict: a mapping of language code to
+                stix2.multilingual.LanguageView.
+
+        """
+        from stix2.multilingual import get_language_views
+        return get_language_views(self, stix_id)
+
     def add(self, *args, **kwargs):
         """Method for storing STIX objects.
 
