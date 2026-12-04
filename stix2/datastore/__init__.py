@@ -85,6 +85,26 @@ class DataStoreMixin(object):
             msg = "%s has no data source to query"
             raise AttributeError(msg % self.__class__.__name__)
 
+    def sighting_evidence_view(self, sighting, *, resolver=None, **kwargs):
+        """Build the read-only Sighting offline evidence view from this store.
+
+        ``sighting`` may be a :class:`~stix2.v21.Sighting` /
+        :class:`~stix2.v20.Sighting` object, a STIX mapping, or a Sighting id
+        (in which case the report itself is fetched via :meth:`get`).  All
+        referenced objects are resolved through this store only; the store and
+        its query results are never modified.  See
+        :func:`stix2.sighting_evidence.build_sighting_evidence_view` for the
+        full output contract and semantics.
+        """
+        from ..sighting_evidence import build_sighting_evidence_view
+
+        return build_sighting_evidence_view(
+            sighting, self, resolver=resolver, **kwargs,
+        )
+
+    # Short alias matching the Sighting method name.
+    evidence_view = sighting_evidence_view
+
     def all_versions(self, *args, **kwargs):
         """Retrieve all versions of a single STIX object by ID.
 

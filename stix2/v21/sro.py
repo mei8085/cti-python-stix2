@@ -117,3 +117,21 @@ class Sighting(_RelationshipObject):
         if first_seen and last_seen and last_seen < first_seen:
             msg = "{0.id} 'last_seen' must be greater than or equal to 'first_seen'"
             raise ValueError(msg.format(self))
+
+    def evidence_view(self, source=None, resolver=None, **kwargs):
+        """Build the read-only offline evidence view for this Sighting report.
+
+        This is a convenience wrapper around
+        :func:`stix2.sighting_evidence.build_sighting_evidence_view`.  The
+        Sighting itself and every object in ``source`` are only read; the
+        returned :class:`~stix2.sighting_evidence.SightingEvidenceView` keeps
+        the report's claimed ``count`` verbatim, links the sighted object,
+        where-sighted locations/organizations and ``observed_data_refs``
+        materials with their own time ranges and sources, and explicitly marks
+        references that cannot be resolved as insufficient evidence.
+        """
+        from ..sighting_evidence import build_sighting_evidence_view
+
+        return build_sighting_evidence_view(
+            self, source, resolver=resolver, **kwargs,
+        )

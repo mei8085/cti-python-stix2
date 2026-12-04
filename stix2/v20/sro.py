@@ -85,3 +85,18 @@ class Sighting(_RelationshipObject):
             kwargs['sighting_of_ref'] = sighting_of_ref
 
         super(Sighting, self).__init__(**kwargs)
+
+    def evidence_view(self, source=None, resolver=None, **kwargs):
+        """Build the read-only offline evidence view for this Sighting report.
+
+        Convenience wrapper around
+        :func:`stix2.sighting_evidence.build_sighting_evidence_view`; see that
+        module for the full semantics (verbatim claimed count, one node per
+        ``observed_data_ref``, explicit missing-evidence status, traceability
+        to this report, no mutation of stored content).
+        """
+        from ..sighting_evidence import build_sighting_evidence_view
+
+        return build_sighting_evidence_view(
+            self, source, resolver=resolver, **kwargs,
+        )

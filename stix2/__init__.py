@@ -56,6 +56,15 @@ from .patterns import (
     WithinQualifier,
 )
 from .registry import _collect_stix2_mappings
+from .sighting_evidence import (
+    EVIDENCE_INSUFFICIENT, EVIDENCE_PARTIAL, EVIDENCE_SUFFICIENT, EvidenceNode,
+    EvidenceReport, EvidenceView, ObjectResolver, SightingEvidence,
+    SightingEvidenceReport, SightingEvidenceView, analyze_sighting_evidence,
+    build_evidence_view, build_sighting_evidence_view, build_view,
+    build_view_for_sighting_id, create_sighting_evidence_view,
+    generate_sighting_evidence_view, get_sighting_evidence,
+    get_sighting_evidence_view, sighting_evidence_view, view_sighting_evidence,
+)
 from .v21 import *  # This import will always be the latest STIX 2.X version
 from .version import DEFAULT_VERSION, __version__
 from .versioning import new_version, revoke
