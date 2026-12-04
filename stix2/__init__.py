@@ -9,6 +9,7 @@
    equivalence
    exceptions
    markings
+   migration
    parsing
    pattern_visitor
    patterns
@@ -38,6 +39,9 @@ from .environment import Environment, ObjectFactory
 from .markings import (
     add_markings, clear_markings, get_markings, is_marked, remove_markings,
     set_markings,
+)
+from .migration import (
+    ObservedDataMigration, migrate_bundle, migrate_observed_data,
 )
 from .parsing import parse, parse_observable
 from .patterns import (

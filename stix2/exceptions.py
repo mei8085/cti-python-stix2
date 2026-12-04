@@ -287,3 +287,50 @@ class DuplicateRegistrationError(STIXError):
     def __str__(self):
         msg = "A(n) {0} with type '{1}' already exists and cannot be registered again"
         return msg.format(self.obj_type, self.reg_obj_type)
+
+
+class UnresolvableReferenceError(STIXError):
+    """A STIX 2.0 cyber-observable object contains a reference to a local
+    object which cannot be resolved within the scope of its observed-data
+    object.
+
+    Raised while migrating the inline ``objects`` of a STIX 2.0 observed-data
+    object into standalone STIX 2.1 cyber-observable objects.  Because a local
+    key such as ``"0"`` cannot be translated into a STIX ID without its
+    target, silently dropping or inventing a target would produce an
+    intelligence package whose associations no longer match the original
+    evidence.  The failing object and property are retained on the exception
+    so that the original material stays traceable.
+    """
+
+    def __init__(self, ref, source_id=None, source_type=None, prop_name=None,
+                 observed_data_id=None, valid_keys=None):
+        super(UnresolvableReferenceError, self).__init__()
+        self.ref = ref
+        self.source_id = source_id
+        self.source_type = source_type
+        self.prop_name = prop_name
+        self.observed_data_id = observed_data_id
+        self.valid_keys = sorted(valid_keys) if valid_keys is not None else []
+
+    def __str__(self):
+        location = []
+        if self.observed_data_id:
+            location.append("observed-data '{}'".format(self.observed_data_id))
+        if self.source_type:
+            location.append("{} object".format(self.source_type))
+        if self.source_id:
+            location.append("'{}'".format(self.source_id))
+        where = " / ".join(location) if location else "the observed-data object"
+        prop = " via property '{}'".format(self.prop_name) if self.prop_name else ""
+        msg = (
+            "Cannot resolve local reference '{ref}'{prop} in {where}: no "
+            "object with that local key exists in the observed-data "
+            "'objects' dictionary (available keys: {keys})."
+        ).format(
+            ref=self.ref,
+            prop=prop,
+            where=where,
+            keys=", ".join(self.valid_keys) if self.valid_keys else "(none)",
+        )
+        return msg
