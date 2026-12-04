@@ -24,7 +24,7 @@
 
 # flake8: noqa
 
-from .confidence import scales
+from .confidence import scale_explanation, scales
 from .datastore import CompositeDataSource
 from .datastore.filesystem import (
     FileSystemSink, FileSystemSource, FileSystemStore,
