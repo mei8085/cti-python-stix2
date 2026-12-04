@@ -5,6 +5,8 @@
 
    bundle
    common
+   malware_analysis_index
+   malware_index
    observables
    sdo
    sro
@@ -22,6 +24,18 @@ from .common import (
     TLP_AMBER, TLP_GREEN, TLP_RED, TLP_WHITE, CustomExtension, CustomMarking,
     ExtensionDefinition, ExternalReference, GranularMarking, KillChainPhase,
     LanguageContent, MarkingDefinition, StatementMarking, TLPMarking,
+)
+from .malware_analysis_index import (
+    CLASS_BENIGN, CLASS_MALICIOUS, CLASS_NOT_REPORTED, CLASS_SUSPICIOUS,
+    CLASS_UNKNOWN, INDEX_KIND, MISSING_SAMPLE_REF_KEY,
+    REASON_MISSING_SAMPLE_REF, RESOLVED, RESULT_NOT_REPORTED, RESULT_REPORTED,
+    ROLE_CREATOR, ROLE_ENVIRONMENT, ROLE_OBSERVATION, ROLE_SAMPLE, UNRESOLVED,
+    AnalysisEvidence, MalwareAnalysisCrossIndex, MalwareAnalysisIndex,
+    MalwareSampleIndex, ReferenceLink, SampleCrossIndex, SampleIndex,
+    SampleView, build_malware_analysis_index, build_sample_cross_index,
+    build_sample_index, classify_result, cross_index,
+    cross_index_malware_analyses, parse_ref_type, summarize_object,
+    to_datetime, to_iso_string,
 )
 from .observables import (
     URL, AlternateDataStream, ArchiveExt, Artifact, AutonomousSystem,
@@ -129,6 +143,18 @@ __all__ = """
     Incident, Indicator, Infrastructure, IntrusionSet, Location, Malware,
     MalwareAnalysis, Note, ObservedData, Opinion, Report, ThreatActor, Tool,
     Vulnerability,
+
+    SampleCrossIndex, MalwareAnalysisIndex, MalwareAnalysisCrossIndex,
+    MalwareSampleIndex, SampleIndex, SampleView, AnalysisEvidence,
+    ReferenceLink, build_sample_cross_index,
+    build_sample_index, build_malware_analysis_index,
+    cross_index_malware_analyses, cross_index, classify_result,
+    summarize_object, parse_ref_type, to_iso_string, to_datetime,
+    ROLE_SAMPLE, ROLE_OBSERVATION, ROLE_ENVIRONMENT, ROLE_CREATOR,
+    RESOLVED, UNRESOLVED, RESULT_REPORTED, RESULT_NOT_REPORTED,
+    CLASS_MALICIOUS, CLASS_SUSPICIOUS, CLASS_BENIGN, CLASS_UNKNOWN,
+    CLASS_NOT_REPORTED, REASON_MISSING_SAMPLE_REF, MISSING_SAMPLE_REF_KEY,
+    INDEX_KIND,
 
     Relationship, Sighting,
 

@@ -559,6 +559,34 @@ class MalwareAnalysis(_DomainObject):
 
         self._check_at_least_one_property(["result", "analysis_sco_refs"])
 
+    @classmethod
+    def sample_cross_index(cls, objects=None, *, store=None, resolver=None):
+        """Build the sample cross-index for a MalwareAnalysis intelligence
+        corpus.
+
+        This is a thin convenience wrapper around
+        :class:`stix2.v21.malware_analysis_index.SampleCrossIndex`.  The index
+        groups every ``malware-analysis`` record by the sample it inspected
+        (``sample_ref``), keeps each analysis as independent evidence with
+        its product/version/time/environment/observations, preserves
+        unresolved references as distinguishable links and never executes
+        samples or treats a missing result as benign.
+
+        Args:
+            objects: Iterable of STIX objects/dicts, a Bundle, or any corpus
+                shape accepted by ``SampleCrossIndex``.
+            store: Optional DataStore/DataSource whose objects are indexed
+                (and used as a resolver for references missing from
+                ``objects``).
+            resolver: Optional custom reference resolver.
+
+        Returns:
+            SampleCrossIndex: the read-only cross-index.
+        """
+        from .malware_analysis_index import SampleCrossIndex
+
+        return SampleCrossIndex(objects, store=store, resolver=resolver)
+
 
 class Note(_DomainObject):
     """For more detailed information on this object's properties, see
