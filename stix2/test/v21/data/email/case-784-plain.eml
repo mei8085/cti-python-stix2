@@ -1,0 +1,19 @@
+Received: from relay.example-investigation.org (relay.example-investigation.org [198.51.100.1]) by mail.example-investigation.org (Postfix) with ESMTP id 0P1A1N2I3C for <custodian@example-client.com>; Fri, 04 Dec 2026 08:30:00 +0000
+From: "Case 784 Notifier" <notifier@example-investigation.org>
+To: "Client Custodian" <custodian@example-client.com>
+Subject: Case 784 plain notification (single text part)
+Date: Fri, 04 Dec 2026 08:30:00 +0000
+Message-ID: <case784-plain-20261204@example-investigation.org>
+MIME-Version: 1.0
+X-Case-Id: 784
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+CASE-784 PLAIN EMAIL BODY MARKER
+================================
+This fixture is a non-multipart RFC 5322 message. It must map to
+email-message with is_multipart=false and a single 'body' string, and it
+must never produce body_multipart components.
+Line two of the body.
+Line three with unicode: forensic handoff 取证交接 2026-12-04.
+END OF PLAIN EMAIL BODY CASE-784

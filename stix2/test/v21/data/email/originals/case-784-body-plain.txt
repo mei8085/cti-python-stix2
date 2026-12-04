@@ -1,0 +1,11 @@
+CASE-784 BODY PLAIN MARKER
+==========================
+This is the plain-text body of the forensic handoff email for case 784.
+The following MIME parts carry roles distinct from this body:
+  * case-784-note.txt      -> attachment (Content-Disposition: attachment)
+  * case-784-invoice.pdf   -> attachment evidence (binary Artifact)
+  * case-784-signature.png -> inline evidence (Content-Disposition: inline)
+During STIX 2.1 re-encapsulation the body organization and the attachment
+evidence correspondence must survive decode and Bundle round-trip unchanged.
+Forensic handoff note: body stays body; attachments stay evidence.
+END OF PLAIN BODY CASE-784

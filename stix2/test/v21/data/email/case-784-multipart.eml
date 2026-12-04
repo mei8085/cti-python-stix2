@@ -1,0 +1,98 @@
+Received: from mail.evidence-lab.example (mail.evidence-lab.example [198.51.100.78]) by relay.example-investigation.org (Postfix) with ESMTP id 784A1B2C3D for <custodian@example-client.com>; Fri, 04 Dec 2026 09:12:00 +0000
+Received: from analyst-workstation.example-investigation.org ([10.20.30.40]) by mail.evidence-lab.example with ESMTPA id 4E5D6C7B8A for <custodian@example-client.com>; Fri, 04 Dec 2026 09:11:58 +0000
+From: "Case 784 Forensics" <forensics@example-investigation.org>
+Sender: forensics-bot@example-investigation.org
+To: "Client Custodian" <custodian@example-client.com>
+Cc: legal@example-investigation.org, investigator@example-client.com
+Subject: Case 784 evidence handoff - invoice chain
+Date: Fri, 04 Dec 2026 09:11:55 +0000
+Message-ID: <case784-handoff-20261204@example-investigation.org>
+MIME-Version: 1.0
+X-Case-Id: 784
+X-Evidence-Chain: sha256:case-784-local-materials
+X-Forensic-Label: =?UTF-8?B?6K+B5o2u5p2Q5paZIENhc2UgNzg0?=
+X-Mailer: ForensicMaterialBuilder/1.0
+Content-Type: multipart/mixed; boundary="CASE784MIXEDBOUNDARY0001"
+
+--CASE784MIXEDBOUNDARY0001
+Content-Type: multipart/alternative; boundary="CASE784ALTBOUNDARY0002"
+
+--CASE784ALTBOUNDARY0002
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+Q0FTRS03ODQgQk9EWSBQTEFJTiBNQVJLRVINCj09PT09PT09PT09PT09PT09PT09PT09PT09DQpU
+aGlzIGlzIHRoZSBwbGFpbi10ZXh0IGJvZHkgb2YgdGhlIGZvcmVuc2ljIGhhbmRvZmYgZW1haWwg
+Zm9yIGNhc2UgNzg0Lg0KVGhlIGZvbGxvd2luZyBNSU1FIHBhcnRzIGNhcnJ5IHJvbGVzIGRpc3Rp
+bmN0IGZyb20gdGhpcyBib2R5Og0KICAqIGNhc2UtNzg0LW5vdGUudHh0ICAgICAgLT4gYXR0YWNo
+bWVudCAoQ29udGVudC1EaXNwb3NpdGlvbjogYXR0YWNobWVudCkNCiAgKiBjYXNlLTc4NC1pbnZv
+aWNlLnBkZiAgIC0+IGF0dGFjaG1lbnQgZXZpZGVuY2UgKGJpbmFyeSBBcnRpZmFjdCkNCiAgKiBj
+YXNlLTc4NC1zaWduYXR1cmUucG5nIC0+IGlubGluZSBldmlkZW5jZSAoQ29udGVudC1EaXNwb3Np
+dGlvbjogaW5saW5lKQ0KRHVyaW5nIFNUSVggMi4xIHJlLWVuY2Fwc3VsYXRpb24gdGhlIGJvZHkg
+b3JnYW5pemF0aW9uIGFuZCB0aGUgYXR0YWNobWVudA0KZXZpZGVuY2UgY29ycmVzcG9uZGVuY2Ug
+bXVzdCBzdXJ2aXZlIGRlY29kZSBhbmQgQnVuZGxlIHJvdW5kLXRyaXAgdW5jaGFuZ2VkLg0KRm9y
+ZW5zaWMgaGFuZG9mZiBub3RlOiBib2R5IHN0YXlzIGJvZHk7IGF0dGFjaG1lbnRzIHN0YXkgZXZp
+ZGVuY2UuDQpFTkQgT0YgUExBSU4gQk9EWSBDQVNFLTc4NA0K
+--CASE784ALTBOUNDARY0002
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+PCFET0NUWVBFIGh0bWw+DQo8aHRtbCBsYW5nPSJlbiI+DQo8aGVhZD48bWV0YSBjaGFyc2V0PSJ1
+dGYtOCI+PHRpdGxlPkNhc2UgNzg0IGJvZHk8L3RpdGxlPjwvaGVhZD4NCjxib2R5Pg0KPCEtLSBD
+QVNFLTc4NCBCT0RZIEhUTUwgTUFSS0VSIC0tPg0KPGgxPkNhc2UgNzg0IGV2aWRlbmNlIGhhbmRv
+ZmY8L2gxPg0KPHA+VGhpcyBpcyB0aGUgPHN0cm9uZz50ZXh0L2h0bWw8L3N0cm9uZz4gYWx0ZXJu
+YXRpdmUgYm9keSByZXByZXNlbnRhdGlvbi48L3A+DQo8cD5JdCBpcyBhbiBhbHRlcm5hdGl2ZSBy
+ZW5kZXJpbmcgb2YgdGhlIHNhbWUgbWVzc2FnZSBib2R5IGFzIHRoZSBwbGFpbi10ZXh0DQpwYXJ0
+OyBpdCBpcyA8ZW0+bm90PC9lbT4gYW4gYXR0YWNobWVudC48L3A+DQo8cD5TaWduYXR1cmUgaW1h
+Z2UgKGlubGluZSBNSU1FIGV2aWRlbmNlKToNCjxpbWcgc3JjPSJjaWQ6Y2FzZTc4NC1zaWduYXR1
+cmVAZXhhbXBsZS1pbnZlc3RpZ2F0aW9uLm9yZyINCiAgICAgYWx0PSJDYXNlIDc4NCBzaWduYXR1
+cmUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiI+PC9wPg0KPHA+QXR0YWNobWVudHMgaW4gdGhpcyBt
+ZXNzYWdlOiA8Y29kZT5jYXNlLTc4NC1ub3RlLnR4dDwvY29kZT4sDQo8Y29kZT5jYXNlLTc4NC1p
+bnZvaWNlLnBkZjwvY29kZT4uPC9wPg0KPC9ib2R5Pg0KPC9odG1sPg0K
+--CASE784ALTBOUNDARY0002--
+--CASE784MIXEDBOUNDARY0001
+Content-Type: text/plain; charset="utf-8"; name="case-784-note.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="case-784-note.txt"
+
+Q0FTRS03ODQgQVRUQUNITUVOVCBOT1RFIE1BUktFUg0Kcm9sZT1hdHRhY2htZW50DQpmaWxlbmFt
+ZT1jYXNlLTc4NC1ub3RlLnR4dA0KRXZpZGVuY2UgbWFya2VyOiBDQVNFLTc4NC1OT1RFLUVWSURF
+TkNFLTAwMDENCkNoYWluIG9mIGN1c3RvZHk6IGZvcmVuc2ljc0BleGFtcGxlLWludmVzdGlnYXRp
+b24ub3JnIC0+IGN1c3RvZGlhbkBleGFtcGxlLWNsaWVudC5jb20NClRoaXMgZmlsZSBpcyBhbiBB
+VFRBQ0hNRU5UIGNhcnJpZWQgaW5zaWRlIGJvZHlfbXVsdGlwYXJ0IHdpdGggYW4NCmF0dGFjaG1l
+bnQgQ29udGVudC1EaXNwb3NpdGlvbi4gSXRzIHRleHQgbXVzdCByZW1haW4gdGhlIGNvbXBvbmVu
+dCBib2R5DQp3aGlsZSBpdHMgYXR0YWNobWVudCByb2xlIGlzIHByZXNlcnZlZC4NCkdlbmVyYXRl
+ZCBsb2NhbCBtYXRlcmlhbCBmb3IgdGhlIFNUSVggMi4xIGVtYWlsIGludGVncmF0aW9uIHRlc3Rz
+Lg0K
+--CASE784MIXEDBOUNDARY0001
+Content-Type: application/pdf; name="case-784-invoice.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="case-784-invoice.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVu
+dHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUx
+IC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjMzID4+
+CnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzIwIFRkIChDYXNlIDc4NCAtIGludm9pY2UgZXZpZGVu
+Y2UpIFRqIEVUCkJUIC9GMSAxMiBUZiA3MiA2OTIgVGQgKERldGVybWluaXN0aWMgbG9jYWwgUERG
+IGZpeHR1cmUgZm9yIHRoZSBTVElYIDIuMSBlbWFpbCBpbnRlZ3JhdGlvbiB0ZXN0cy4pIFRqIEVU
+CkJUIC9GMSAxMiBUZiA3MiA2NzIgVGQgKEV2aWRlbmNlIG1hcmtlcjogQ0FTRS03ODQtSU5WT0lD
+RS1QREYpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBm
+IAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAw
+MCBuIAowMDAwMDAwMjQ3IDAwMDAwIG4gCjAwMDAwMDAzMTcgMDAwMDAgbiAKdHJhaWxlcgo8PCAv
+U2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MDAKJSVFT0YK
+--CASE784MIXEDBOUNDARY0001
+Content-Type: image/png; name="case-784-signature.png"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="case-784-signature.png"
+Content-ID: <case784-signature@example-investigation.org>
+X-Part-Role: inline-evidence
+
+iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAAQklEQVR42mPYQiXAAMT/KQajBmEB
+IhoVcESyQciaSTYIl2aiDCJSM/YwIkMzaQaRHGtkaKZ9OiImmHD5ndouogoAADAqhqS313/eAAAA
+AElFTkSuQmCC
+--CASE784MIXEDBOUNDARY0001--

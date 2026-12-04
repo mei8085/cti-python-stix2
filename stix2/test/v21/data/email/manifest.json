@@ -1,0 +1,172 @@
+{
+  "schema": "case-784-email-materials/v1",
+  "description": "Deterministic forensic email materials for STIX 2.1 email-message integration tests. Hashes are SHA-256 of the decoded MIME part payloads / raw .eml bytes.",
+  "stix_spec": "STIX 2.1 OASIS Standard, section 6.6 Email Message Object",
+  "emails": [
+    {
+      "file": "case-784-multipart.eml",
+      "raw_sha256": "3b1c5aa53df039cc2b3551a41aaf2fc40ca9461149163a735daadf37c119996a",
+      "expected": {
+        "is_multipart": true,
+        "content_type_header": "multipart/mixed; boundary=\"CASE784MIXEDBOUNDARY0001\"",
+        "subject": "Case 784 evidence handoff - invoice chain",
+        "message_id": "<case784-handoff-20261204@example-investigation.org>",
+        "date_stix": "2026-12-04T09:11:55.000Z",
+        "from": {
+          "address": "forensics@example-investigation.org",
+          "display_name": "Case 784 Forensics"
+        },
+        "sender": {
+          "address": "forensics-bot@example-investigation.org",
+          "display_name": null
+        },
+        "to": [
+          {
+            "address": "custodian@example-client.com",
+            "display_name": "Client Custodian"
+          }
+        ],
+        "cc": [
+          {
+            "address": "legal@example-investigation.org",
+            "display_name": null
+          },
+          {
+            "address": "investigator@example-client.com",
+            "display_name": null
+          }
+        ],
+        "received_lines": [
+          "from mail.evidence-lab.example (mail.evidence-lab.example [198.51.100.78]) by relay.example-investigation.org (Postfix) with ESMTP id 784A1B2C3D for <custodian@example-client.com>; Fri, 04 Dec 2026 09:12:00 +0000",
+          "from analyst-workstation.example-investigation.org ([10.20.30.40]) by mail.evidence-lab.example with ESMTPA id 4E5D6C7B8A for <custodian@example-client.com>; Fri, 04 Dec 2026 09:11:58 +0000"
+        ],
+        "additional_header_fields": {
+          "MIME-Version": [
+            "1.0"
+          ],
+          "X-Case-Id": [
+            "784"
+          ],
+          "X-Evidence-Chain": [
+            "sha256:case-784-local-materials"
+          ],
+          "X-Forensic-Label": [
+            "证据材料 Case 784"
+          ],
+          "X-Mailer": [
+            "ForensicMaterialBuilder/1.0"
+          ]
+        },
+        "parts": [
+          {
+            "index": 0,
+            "role": "body",
+            "representation": "alternative-plain",
+            "content_type": "text/plain; charset=\"utf-8\"",
+            "content_disposition": "inline",
+            "content_id": null,
+            "text_source": "originals/case-784-body-plain.txt",
+            "sha256": "c90f97318f71d6c2451ce5c7b8d314d678b6409b6e01e10642abf5813814dcc1",
+            "stix_component": "body"
+          },
+          {
+            "index": 1,
+            "role": "body",
+            "representation": "alternative-html",
+            "content_type": "text/html; charset=\"utf-8\"",
+            "content_disposition": "inline",
+            "content_id": null,
+            "text_source": "originals/case-784-body-html.html",
+            "sha256": "8958229a1e139536add3fc967dbe153aa15ba5aacf3d4e2424dcff8b08af90b0",
+            "stix_component": "body"
+          },
+          {
+            "index": 2,
+            "role": "attachment",
+            "representation": "text-note",
+            "content_type": "text/plain; charset=\"utf-8\"; name=\"case-784-note.txt\"",
+            "content_disposition": "attachment; filename=\"case-784-note.txt\"",
+            "content_id": null,
+            "text_source": "originals/case-784-note.txt",
+            "sha256": "f94f4b942e2e2a785acb8b7c328f8a23a5f72f7531e0aa82dcf7efa76f644599",
+            "stix_component": "body",
+            "note": "Text attachment keeps its bytes in component body; role is carried by content_disposition."
+          },
+          {
+            "index": 3,
+            "role": "attachment",
+            "representation": "binary-pdf",
+            "content_type": "application/pdf; name=\"case-784-invoice.pdf\"",
+            "content_disposition": "attachment; filename=\"case-784-invoice.pdf\"",
+            "content_id": null,
+            "source": "originals/case-784-invoice.pdf",
+            "sha256": "f5e5c6fcb4ee3ce56861f71e2af71537971283ec4b4429b40453d033e8759815",
+            "stix_component": "body_raw_ref",
+            "artifact_mime_type": "application/pdf"
+          },
+          {
+            "index": 4,
+            "role": "inline",
+            "representation": "inline-png",
+            "content_type": "image/png; name=\"case-784-signature.png\"",
+            "content_disposition": "inline; filename=\"case-784-signature.png\"",
+            "content_id": "<case784-signature@example-investigation.org>",
+            "source": "originals/case-784-signature.png",
+            "sha256": "11f243f82d1b53157d6069d96f5e455a107acbf5a4bfed651007ed0648e63ce3",
+            "stix_component": "body_raw_ref",
+            "artifact_mime_type": "image/png"
+          }
+        ],
+        "raw_email": {
+          "source": "case-784-multipart.eml",
+          "sha256": "3b1c5aa53df039cc2b3551a41aaf2fc40ca9461149163a735daadf37c119996a",
+          "artifact_mime_type": "message/rfc822"
+        }
+      }
+    },
+    {
+      "file": "case-784-plain.eml",
+      "raw_sha256": "0baf1cf039b5b3c0e42a3788c0d6324c0d28c7ef47fe40af33782fade99545cd",
+      "expected": {
+        "is_multipart": false,
+        "content_type_header": "text/plain; charset=\"utf-8\"",
+        "subject": "Case 784 plain notification (single text part)",
+        "message_id": "<case784-plain-20261204@example-investigation.org>",
+        "date_stix": "2026-12-04T08:30:00.000Z",
+        "from": {
+          "address": "notifier@example-investigation.org",
+          "display_name": "Case 784 Notifier"
+        },
+        "sender": null,
+        "to": [
+          {
+            "address": "custodian@example-client.com",
+            "display_name": "Client Custodian"
+          }
+        ],
+        "cc": [],
+        "received_lines": [
+          "from relay.example-investigation.org (relay.example-investigation.org [198.51.100.1]) by mail.example-investigation.org (Postfix) with ESMTP id 0P1A1N2I3C for <custodian@example-client.com>; Fri, 04 Dec 2026 08:30:00 +0000"
+        ],
+        "additional_header_fields": {
+          "MIME-Version": [
+            "1.0"
+          ],
+          "X-Case-Id": [
+            "784"
+          ],
+          "Content-Transfer-Encoding": [
+            "8bit"
+          ]
+        },
+        "body_source": "originals/case-784-plain-body.txt",
+        "body_sha256": "7fa32624d353d12682fdd515c1f43f2c510599aff6de381fce4d86da01b1f644",
+        "raw_email": {
+          "source": "case-784-plain.eml",
+          "sha256": "0baf1cf039b5b3c0e42a3788c0d6324c0d28c7ef47fe40af33782fade99545cd",
+          "artifact_mime_type": "message/rfc822"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+CASE-784 PLAIN EMAIL BODY MARKER
+================================
+This fixture is a non-multipart RFC 5322 message. It must map to
+email-message with is_multipart=false and a single 'body' string, and it
+must never produce body_multipart components.
+Line two of the body.
+Line three with unicode: forensic handoff 取证交接 2026-12-04.
+END OF PLAIN EMAIL BODY CASE-784

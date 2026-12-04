@@ -1,0 +1,9 @@
+CASE-784 ATTACHMENT NOTE MARKER
+role=attachment
+filename=case-784-note.txt
+Evidence marker: CASE-784-NOTE-EVIDENCE-0001
+Chain of custody: forensics@example-investigation.org -> custodian@example-client.com
+This file is an ATTACHMENT carried inside body_multipart with an
+attachment Content-Disposition. Its text must remain the component body
+while its attachment role is preserved.
+Generated local material for the STIX 2.1 email integration tests.
