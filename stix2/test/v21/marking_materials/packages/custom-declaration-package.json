@@ -1,0 +1,78 @@
+{
+  "type": "bundle",
+  "id": "bundle--b3cbd6aa-0f6d-4459-84de-badce3fec025",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--e30c2c29-ec82-4e3d-81eb-eecccf9ca245",
+      "created": "2024-05-17T09:00:00.000Z",
+      "modified": "2024-05-17T09:00:00.000Z",
+      "name": "ACME Cyber Defense Team",
+      "identity_class": "organization",
+      "sectors": [
+        "technology"
+      ]
+    },
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--8f3c1a2b-7d4e-4f6a-9b2c-1d5e7f8a9b0c",
+      "created": "2024-05-17T09:30:00.000Z",
+      "definition_type": "statement",
+      "name": "ACME Intelligence Sharing Declaration - Partner Community",
+      "definition": {
+        "statement": "ACME-SHARE-2024-05: This intelligence is published under the ACME Partner Community sharing declaration. It may be shared only with ACME staff and organizations that have signed the ACME Partner Information Sharing Agreement, and only through their designated security contacts. Recipients must keep this declaration attached to every copy and must not republish the content publicly, sell it, or redistribute it to parties outside the partner community. Any forwarding remains subject to these same propagation limits."
+      }
+    },
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da",
+      "created": "2017-01-20T00:00:00.000Z",
+      "definition_type": "tlp",
+      "name": "TLP:GREEN",
+      "definition": {
+        "tlp": "green"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f3c1cf13-0292-447d-aa8a-22770decb874",
+      "created": "2024-05-18T14:20:00.000Z",
+      "modified": "2024-05-18T14:20:00.000Z",
+      "created_by_ref": "identity--e30c2c29-ec82-4e3d-81eb-eecccf9ca245",
+      "name": "ACME weekly report malicious IPv4",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '203.0.113.66']",
+      "pattern_type": "stix",
+      "valid_from": "2024-05-18T14:20:00.000Z",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--84a036e8-a62c-4427-adef-9d1f5d8533a3",
+      "created": "2024-05-20T08:00:00.000Z",
+      "modified": "2024-05-20T08:00:00.000Z",
+      "created_by_ref": "identity--e30c2c29-ec82-4e3d-81eb-eecccf9ca245",
+      "name": "ACME Partner Weekly Intelligence 2024-W21",
+      "description": "Weekly partner briefing distributed under the ACME custom sharing declaration.",
+      "report_types": [
+        "campaign"
+      ],
+      "published": "2024-05-20T08:00:00.000Z",
+      "object_refs": [
+        "indicator--f3c1cf13-0292-447d-aa8a-22770decb874"
+      ],
+      "object_marking_refs": [
+        "marking-definition--8f3c1a2b-7d4e-4f6a-9b2c-1d5e7f8a9b0c"
+      ]
+    }
+  ]
+}

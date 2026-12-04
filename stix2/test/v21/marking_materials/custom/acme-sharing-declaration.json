@@ -1,0 +1,11 @@
+{
+  "type": "marking-definition",
+  "spec_version": "2.1",
+  "id": "marking-definition--8f3c1a2b-7d4e-4f6a-9b2c-1d5e7f8a9b0c",
+  "created": "2024-05-17T09:30:00.000Z",
+  "definition_type": "statement",
+  "name": "ACME Intelligence Sharing Declaration - Partner Community",
+  "definition": {
+    "statement": "ACME-SHARE-2024-05: This intelligence is published under the ACME Partner Community sharing declaration. It may be shared only with ACME staff and organizations that have signed the ACME Partner Information Sharing Agreement, and only through their designated security contacts. Recipients must keep this declaration attached to every copy and must not republish the content publicly, sell it, or redistribute it to parties outside the partner community. Any forwarding remains subject to these same propagation limits."
+  }
+}

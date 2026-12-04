@@ -1,0 +1,11 @@
+{
+  "type": "marking-definition",
+  "spec_version": "2.1",
+  "id": "marking-definition--c4d8e2f1-9a3b-4e7d-b6c5-2f8a1d4e7b90",
+  "created": "2024-01-10T00:00:00.000Z",
+  "definition_type": "tlp",
+  "name": "TLP:ULTRA",
+  "definition": {
+    "tlp": "ultra"
+  }
+}

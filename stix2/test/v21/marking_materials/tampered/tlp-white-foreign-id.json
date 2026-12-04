@@ -1,0 +1,11 @@
+{
+  "type": "marking-definition",
+  "spec_version": "2.1",
+  "id": "marking-definition--57e06b0c-3042-471b-a1a8-3dc0273f8339",
+  "created": "2017-01-20T00:00:00.000Z",
+  "definition_type": "tlp",
+  "name": "TLP:WHITE",
+  "definition": {
+    "tlp": "white"
+  }
+}
